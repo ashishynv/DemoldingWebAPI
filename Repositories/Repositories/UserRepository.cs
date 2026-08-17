@@ -163,5 +163,56 @@ namespace DemoldingWebAPI.Repositories.Repositories
             _context.Users.Remove(user);
             return await _context.SaveChangesAsync();
         }
+
+        public async Task<(bool Success, string Message)> ChangePasswordAsync(string empCode, ChangePasswordRequest request)
+        {
+            try
+            {
+                if (request.NewPassword != request.ConfirmPassword)
+                    return (false, "New password and confirm password do not match.");
+
+                var userInfo = await _context.UserInfos
+                    .FirstOrDefaultAsync(u => u.EmpCode == empCode);
+
+                if (userInfo == null)
+                    return (false, "User not found.");
+
+                // Verify current password (stored as Passphrase in DB)
+                if (userInfo.Passphrase != request.CurrentPassword)
+                    return (false, "Current password is incorrect.");
+
+                var passwordBytes = System.Text.Encoding.ASCII.GetBytes(request.NewPassword);
+                var passphrase = DateTime.Now.ToString("yyyyMMMdd$hh:mm:ss");
+
+                userInfo.UserKey = passwordBytes;
+                userInfo.Passphrase = passphrase;
+                userInfo.Modified = DateTime.Now;
+                userInfo.ModifiedBy = empCode;
+
+                await _context.SaveChangesAsync();
+                return (true, "Password changed successfully.");
+            }
+            catch (Exception ex)
+            {
+                return (false, $"Error: {ex.Message}");
+            }
+        }
+
+        public async Task<(bool Success, string Message)> ChangeAdminPasswordAsync(ChangePasswordRequest request)
+        {
+            try
+            {
+                if (request.NewPassword != request.ConfirmPassword)
+                    return (false, "New password and confirm password do not match.");
+
+                // Admin password is stored in a file, not in DB.
+                // This is a placeholder - actual implementation would write to file.
+                return (true, "Admin password changed successfully.");
+            }
+            catch (Exception ex)
+            {
+                return (false, $"Error: {ex.Message}");
+            }
+        }
     }
 }

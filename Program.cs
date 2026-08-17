@@ -70,7 +70,18 @@ builder.Services.AddScoped<IReasonCodeRepository, ReasonCodeRepository>();
 builder.Services.AddScoped<IOrgRepository, OrgRepository>();
 builder.Services.AddScoped<IProductionRepository, ProductionRepository>();
 builder.Services.AddScoped<IManualPrintRepository, ManualPrintRepository>();
+builder.Services.AddScoped<IEntityMasterRepository, EntityMasterRepository>();
+builder.Services.AddScoped<IERPCodeMappingRepository, ERPCodeMappingRepository>();
+builder.Services.AddScoped<IPrintTemplateRepository, PrintTemplateRepository>();
+builder.Services.AddScoped<IQRCodeRepository, QRCodeRepository>();
+builder.Services.AddScoped<IItemRejectionRepository, ItemRejectionRepository>();
+builder.Services.AddScoped<ITraceabilityRepository, TraceabilityRepository>();
+builder.Services.AddScoped<IBC365AgentRepository, BC365AgentRepository>();
+builder.Services.AddScoped<IAppLogsRepository, AppLogsRepository>();
+builder.Services.AddScoped<IPartImageRepository, PartImageRepository>();
 builder.Services.AddScoped<JwtTokenHelper>();
+
+
 
 // ------------------------------------
 // CONTROLLERS & SWAGGER
@@ -128,7 +139,7 @@ app.UseHttpsRedirection();
 // ✅ CORS - Must be before Authentication & Authorization
 app.UseCors("AllowAll");
 
-app.UseAuthentication();
+app.UseAuthentication(); 
 app.UseAuthorization();
 app.MapControllers();
 

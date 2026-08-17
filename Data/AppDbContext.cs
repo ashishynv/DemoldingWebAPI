@@ -19,6 +19,14 @@ public class AppDbContext : DbContext
     public DbSet<User> Users { get; set; }
     public DbSet<UserInfo> UserInfos { get; set; }
 
+    public DbSet<EntityMaster> EntityMasters { get; set; }
+    public DbSet<ERPCodeMapping> ERPCodeMappings { get; set; }
+    public DbSet<PrintTemplate> PrintTemplates { get; set; }
+    public DbSet<QRPrint> QRPrints { get; set; }
+    public DbSet<AppLog> AppLogs { get; set; }
+    public DbSet<PartImage> PartImages { get; set; }
+    public DbSet<PartMarkSelection> PartMarkSelections { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Item>().ToTable("Cor_Items");
@@ -126,5 +134,35 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<UserInfo>()
         .Property(x => x.ModifiedBy)
         .HasColumnName("ModifiedBy");
+
+
+        // In OnModelCreating, add:
+        modelBuilder.Entity<EntityMaster>().ToTable("Cor_EntityMaster");
+        modelBuilder.Entity<EntityMaster>().HasKey(x => x.RowID);
+        modelBuilder.Entity<EntityMaster>().Property(x => x.RowID).ValueGeneratedOnAdd();
+
+        modelBuilder.Entity<ERPCodeMapping>().ToTable("Cor_ERPCodeMapping");
+        modelBuilder.Entity<ERPCodeMapping>().HasKey(x => x.RowID);
+        modelBuilder.Entity<ERPCodeMapping>().Property(x => x.RowID).ValueGeneratedOnAdd();
+
+        modelBuilder.Entity<PrintTemplate>().ToTable("mPrnTemplates");
+        modelBuilder.Entity<PrintTemplate>().HasKey(x => x.RowID);
+        modelBuilder.Entity<PrintTemplate>().Property(x => x.RowID).ValueGeneratedOnAdd();
+
+        // QRPrint table - note: table name is tbl_ManualPrintCodes
+        modelBuilder.Entity<QRPrint>().ToTable("tbl_ManualPrintCodes");
+        modelBuilder.Entity<QRPrint>().HasKey(x => x.SrNo);
+        modelBuilder.Entity<QRPrint>().Property(x => x.SrNo).ValueGeneratedOnAdd();
+
+        modelBuilder.Entity<AppLog>().ToTable("ApplicationLogs");
+        modelBuilder.Entity<AppLog>().HasKey(x => x.RowID);
+        modelBuilder.Entity<AppLog>().Property(x => x.RowID).ValueGeneratedOnAdd();
+        modelBuilder.Entity<PartImage>().ToTable("PU_PartImages");
+        modelBuilder.Entity<PartImage>().HasKey(x => x.ERPCode);
+
+        modelBuilder.Entity<PartMarkSelection>().ToTable("PU_Part_MarkSelections");
+        modelBuilder.Entity<PartMarkSelection>().HasKey(x => x.RowID);
+        modelBuilder.Entity<PartMarkSelection>().Property(x => x.RowID).ValueGeneratedOnAdd();
+
     }
 }
