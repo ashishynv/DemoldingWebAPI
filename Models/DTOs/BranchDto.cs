@@ -3,7 +3,7 @@
     public class BranchDto
     {
         public int RowID { get; set; }
-        public int CompanyID { get; set; }
+        public int CompanyID { get; set; }  // Keep as int for frontend
         public string? BranchName { get; set; }
         public string? AddressLine1 { get; set; }
         public string? AddressLine2 { get; set; }

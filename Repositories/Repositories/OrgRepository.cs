@@ -86,7 +86,7 @@ namespace DemoldingWebAPI.Repositories.Repositories
                 .Select(b => new BranchDto
                 {
                     RowID = b.RowID,
-                    CompanyID = b.CompanyID,
+                    CompanyID = (int)b.CompanyID,
                     BranchName = b.BranchName,
                     AddressLine1 = b.AddressLine1,
                     AddressLine2 = b.AddressLine2,

@@ -138,3 +138,4 @@ D:\DemoldingWebAPI\DemoldingWebAPI\obj\Debug\net8.0\refint\DemoldingWebAPI.dll
 D:\DemoldingWebAPI\DemoldingWebAPI\obj\Debug\net8.0\DemoldingWebAPI.pdb
 D:\DemoldingWebAPI\DemoldingWebAPI\obj\Debug\net8.0\DemoldingWebAPI.genruntimeconfig.cache
 D:\DemoldingWebAPI\DemoldingWebAPI\obj\Debug\net8.0\ref\DemoldingWebAPI.dll
+D:\DemoldingWebAPI\DemoldingWebAPI\obj\Debug\net8.0\DemoldingWebAPI.sourcelink.json

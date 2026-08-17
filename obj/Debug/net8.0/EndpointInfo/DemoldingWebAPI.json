@@ -2270,8 +2270,8 @@
         "type": "object",
         "properties": {
           "rowID": {
-            "type": "integer",
-            "format": "int32"
+            "type": "number",
+            "format": "double"
           },
           "shiftCode": {
             "type": "string",
@@ -2297,13 +2297,13 @@
             "nullable": true
           },
           "totalMins": {
-            "type": "integer",
-            "format": "int32",
+            "type": "number",
+            "format": "double",
             "nullable": true
           },
           "actualRunningTime": {
-            "type": "integer",
-            "format": "int32",
+            "type": "number",
+            "format": "double",
             "nullable": true
           },
           "effClr1": {
@@ -2322,7 +2322,19 @@
             "nullable": true
           },
           "isActive": {
-            "type": "boolean"
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "bufferMinutes": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "shiftTotalSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
           }
         },
         "additionalProperties": false
