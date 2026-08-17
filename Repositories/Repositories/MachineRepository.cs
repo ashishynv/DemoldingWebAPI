@@ -99,8 +99,8 @@ namespace DemoldingWebAPI.Repositories.Repositories
             {
                 var entity = new CorMachine
                 {
-                    CompID = machine.CompID,
-                    BranchID = machine.BranchID,
+                    CompID = machine.CompID ?? 0,
+                    BranchID = machine.BranchID ?? 0,
                     PlantID = machine.PlantID,
                     MachineCode = machine.MachineCode,
                     TagName = machine.TagName,
@@ -109,23 +109,33 @@ namespace DemoldingWebAPI.Repositories.Repositories
                     PLC_Comm_Tag = machine.PLC_Comm_Tag,
                     PLC_Comm_TagDtType = machine.PLC_Comm_TagDtType,
                     Machine_Prn_Type = machine.Machine_Prn_Type,
-                    IsPrintable = machine.IsPrintable,
+                    IsPrintable = machine.IsPrintable ?? false,  // ✅ Handle null
                     ItemPrintIntervalMM = machine.ItemPrintIntervalMM,
                     ItemPrintIntervalSS = machine.ItemPrintIntervalSS,
                     MAC_Address = machine.MAC_Address,
-                    IsActive = machine.IsActive,
+                    IsActive = machine.IsActive ?? true,  // ✅ Handle null (default to true)
                     CrawlingMachineName = machine.CrawlingMachineName,
+                    StickerCapacityNos = machine.StickerCapacityNos,
+                    StickerCounter = machine.StickerCounter,
                     CarrierNos = machine.CarrierNos,
                     CycleTime = machine.CycleTime,
                     Conv_Run_StatusTag = machine.Conv_Run_StatusTag,
                     Conv_FirstStopSecond = machine.Conv_FirstStopSecond,
-                    ConveryStop_ProcessActivate = machine.ConveryStop_ProcessActivate,
+                    ConveryStop_ProcessActivate = machine.ConveryStop_ProcessActivate ?? false,  // ✅ Handle null
+                    ActivePrinter = machine.ActivePrinter,
+                    PrinterFailOverStickerCapacityNos = machine.PrinterFailOverStickerCapacityNos,
+                    PrinterFailOverStickerCounter = machine.PrinterFailOverStickerCounter,
                     Printer1 = machine.Printer1,
                     Printer2 = machine.Printer2,
-                    BC356AgentActive = machine.BC356AgentActive,
+                    BC356AgentActive = machine.BC356AgentActive ?? false,  // ✅ Handle null
                     ERP_LocationCode = machine.ERP_LocationCode,
                     RejectionMachineUserName = machine.RejectionMachineUserName,
-                    Rejection_Allows_Days = machine.Rejection_Allows_Days
+                    Rejection_Allows_Days = machine.Rejection_Allows_Days,
+
+                    Created = DateTime.Now,
+                    CreatedBy = createdBy,
+                    Modified = DateTime.Now,
+                    ModifedBy = createdBy
                 };
 
                 await _context.Machines.AddAsync(entity);
@@ -137,8 +147,7 @@ namespace DemoldingWebAPI.Repositories.Repositories
                 return (false, $"Error: {ex.Message}");
             }
         }
-
-        public async Task<(bool Success, string Message)> UpdateAsync(MachineDto machine, string createdBy)
+        public async Task<(bool Success, string Message)> UpdateAsync(MachineDto machine, string modifiedBy)
         {
             try
             {
@@ -148,8 +157,8 @@ namespace DemoldingWebAPI.Repositories.Repositories
                 if (entity == null)
                     return (false, "Machine not found.");
 
-                entity.CompID = machine.CompID;
-                entity.BranchID = machine.BranchID;
+                entity.CompID = machine.CompID ?? 0;
+                entity.BranchID = machine.BranchID ?? 0;
                 entity.PlantID = machine.PlantID;
                 entity.MachineCode = machine.MachineCode;
                 entity.TagName = machine.TagName;
@@ -158,23 +167,31 @@ namespace DemoldingWebAPI.Repositories.Repositories
                 entity.PLC_Comm_Tag = machine.PLC_Comm_Tag;
                 entity.PLC_Comm_TagDtType = machine.PLC_Comm_TagDtType;
                 entity.Machine_Prn_Type = machine.Machine_Prn_Type;
-                entity.IsPrintable = machine.IsPrintable;
+                entity.IsPrintable = machine.IsPrintable ?? false;
                 entity.ItemPrintIntervalMM = machine.ItemPrintIntervalMM;
                 entity.ItemPrintIntervalSS = machine.ItemPrintIntervalSS;
                 entity.MAC_Address = machine.MAC_Address;
-                entity.IsActive = machine.IsActive;
+                entity.IsActive = machine.IsActive ?? true;
                 entity.CrawlingMachineName = machine.CrawlingMachineName;
+                entity.StickerCapacityNos = machine.StickerCapacityNos;
+                entity.StickerCounter = machine.StickerCounter;
                 entity.CarrierNos = machine.CarrierNos;
                 entity.CycleTime = machine.CycleTime;
                 entity.Conv_Run_StatusTag = machine.Conv_Run_StatusTag;
                 entity.Conv_FirstStopSecond = machine.Conv_FirstStopSecond;
-                entity.ConveryStop_ProcessActivate = machine.ConveryStop_ProcessActivate;
+                entity.ConveryStop_ProcessActivate = machine.ConveryStop_ProcessActivate ?? false;
+                entity.ActivePrinter = machine.ActivePrinter;
+                entity.PrinterFailOverStickerCapacityNos = machine.PrinterFailOverStickerCapacityNos;
+                entity.PrinterFailOverStickerCounter = machine.PrinterFailOverStickerCounter;
                 entity.Printer1 = machine.Printer1;
                 entity.Printer2 = machine.Printer2;
-                entity.BC356AgentActive = machine.BC356AgentActive;
+                entity.BC356AgentActive = machine.BC356AgentActive ?? false;
                 entity.ERP_LocationCode = machine.ERP_LocationCode;
                 entity.RejectionMachineUserName = machine.RejectionMachineUserName;
                 entity.Rejection_Allows_Days = machine.Rejection_Allows_Days;
+
+                entity.Modified = DateTime.Now;
+                entity.ModifedBy = modifiedBy;
 
                 await _context.SaveChangesAsync();
                 return (true, "Machine updated successfully.");
@@ -184,7 +201,6 @@ namespace DemoldingWebAPI.Repositories.Repositories
                 return (false, $"Error: {ex.Message}");
             }
         }
-
         public async Task<int> DeleteAsync(decimal rowId)
         {
             var machine = await _context.Machines

@@ -1940,11 +1940,13 @@
           },
           "compID": {
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "nullable": true
           },
           "branchID": {
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "nullable": true
           },
           "plantID": {
             "type": "string",
@@ -1979,7 +1981,8 @@
             "nullable": true
           },
           "isPrintable": {
-            "type": "boolean"
+            "type": "boolean",
+            "nullable": true
           },
           "itemPrintIntervalMM": {
             "type": "string",
@@ -1994,10 +1997,21 @@
             "nullable": true
           },
           "isActive": {
-            "type": "boolean"
+            "type": "boolean",
+            "nullable": true
           },
           "crawlingMachineName": {
             "type": "string",
+            "nullable": true
+          },
+          "stickerCapacityNos": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "stickerCounter": {
+            "type": "integer",
+            "format": "int32",
             "nullable": true
           },
           "carrierNos": {
@@ -2018,7 +2032,22 @@
             "nullable": true
           },
           "converyStop_ProcessActivate": {
-            "type": "boolean"
+            "type": "boolean",
+            "nullable": true
+          },
+          "activePrinter": {
+            "type": "string",
+            "nullable": true
+          },
+          "printerFailOverStickerCapacityNos": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "printerFailOverStickerCounter": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
           },
           "printer1": {
             "type": "string",
@@ -2029,7 +2058,8 @@
             "nullable": true
           },
           "bC356AgentActive": {
-            "type": "boolean"
+            "type": "boolean",
+            "nullable": true
           },
           "erP_LocationCode": {
             "type": "string",

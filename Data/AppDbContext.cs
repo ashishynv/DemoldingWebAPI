@@ -25,15 +25,43 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Item>().HasKey(x => x.RowID);
         modelBuilder.Entity<Item>().Property(x => x.RowID).ValueGeneratedOnAdd();
 
-        modelBuilder.Entity<CorMachine>().ToTable("Cor_Machines");  // ✅
-        modelBuilder.Entity<CorMachine>().HasKey(x => x.RowId);     // ✅
+        //modelBuilder.Entity<CorMachine>().ToTable("Cor_Machines");  // ✅
+        //modelBuilder.Entity<CorMachine>().HasKey(x => x.RowId);     // ✅
+        modelBuilder.Entity<CorMachine>(entity =>
+        {
+            entity.ToTable("Cor_Machines");
+            entity.HasKey(x => x.RowId);
 
-        modelBuilder.Entity<Company>().ToTable("Cor_Company");
+            // ✅ Configure numeric columns
+            entity.Property(x => x.RowId).HasColumnType("numeric(18,0)").ValueGeneratedOnAdd();
+            entity.Property(x => x.CompID).HasColumnType("numeric(18,0)").IsRequired(false);
+            entity.Property(x => x.BranchID).HasColumnType("numeric(18,0)").IsRequired(false);
+            entity.Property(x => x.Rejection_Allows_Days).HasColumnType("numeric(2,0)");
+
+            // ✅ Configure bit columns as nullable
+            entity.Property(x => x.IsPrintable).HasColumnType("bit").IsRequired(false);
+            entity.Property(x => x.IsActive).HasColumnType("bit").IsRequired(false);
+            entity.Property(x => x.ConveryStop_ProcessActivate).HasColumnType("bit").IsRequired(false);
+            entity.Property(x => x.BC356AgentActive).HasColumnType("bit").IsRequired(false);
+
+            // ✅ Configure int columns
+            entity.Property(x => x.StickerCapacityNos).HasColumnType("int");
+            entity.Property(x => x.StickerCounter).HasColumnType("int");
+            entity.Property(x => x.CarrierNos).HasColumnType("int");
+            entity.Property(x => x.Conv_FirstStopSecond).HasColumnType("int");
+            entity.Property(x => x.PrinterFailOverStickerCapacityNos).HasColumnType("int");
+            entity.Property(x => x.PrinterFailOverStickerCounter).HasColumnType("int");
+
+            // ✅ Configure TimeSpan
+            entity.Property(x => x.CycleTime).HasColumnType("time(7)");
+
+            // ✅ Audit fields
+            entity.Property(x => x.CreatedBy).HasMaxLength(50);
+            entity.Property(x => x.ModifedBy).HasMaxLength(50);
+        }); modelBuilder.Entity<Company>().ToTable("Cor_Company");
         modelBuilder.Entity<Company>().HasKey(x => x.RowID);
 
-        //modelBuilder.Entity<Branch>().ToTable("Cor_Branch");
-        //modelBuilder.Entity<Branch>().HasKey(x => x.RowID);
-        //modelBuilder.Entity<Branch>().Property(x => x.RowID).ValueGeneratedOnAdd();
+        
         modelBuilder.Entity<Branch>(entity =>
         {
             entity.ToTable("Cor_Branch");
@@ -45,9 +73,7 @@ public class AppDbContext : DbContext
                 .HasColumnType("numeric(18,0)");  // ✅ This fixes the error
         });
 
-        //modelBuilder.Entity<Shift>().ToTable("mstShifts");
-        //modelBuilder.Entity<Shift>().HasKey(x => x.RowID);
-        //modelBuilder.Entity<Shift>().Property(x => x.RowID).ValueGeneratedOnAdd();
+       
         modelBuilder.Entity<Shift>(entity =>
         {
             entity.ToTable("mstShifts");

@@ -13,16 +13,28 @@ var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
 
 // ------------------------------------
+// CORS - Allow All (Development)
+// ------------------------------------
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll",
+        policy =>
+        {
+            policy.AllowAnyOrigin()
+                  .AllowAnyMethod()
+                  .AllowAnyHeader();
+        });
+});
+
+// ------------------------------------
 // DATABASE
 // ------------------------------------
-
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
 // ------------------------------------
-// JWT
+// JWT AUTHENTICATION
 // ------------------------------------
-
 var jwt = configuration.GetSection("Jwt");
 
 var jwtKey = jwt["Key"]
@@ -49,7 +61,6 @@ builder.Services.AddAuthorization();
 // ------------------------------------
 // DEPENDENCY INJECTION
 // ------------------------------------
-
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IItemRepository, ItemRepository>();
@@ -59,13 +70,11 @@ builder.Services.AddScoped<IReasonCodeRepository, ReasonCodeRepository>();
 builder.Services.AddScoped<IOrgRepository, OrgRepository>();
 builder.Services.AddScoped<IProductionRepository, ProductionRepository>();
 builder.Services.AddScoped<IManualPrintRepository, ManualPrintRepository>();
-
 builder.Services.AddScoped<JwtTokenHelper>();
 
 // ------------------------------------
-// MVC
+// CONTROLLERS & SWAGGER
 // ------------------------------------
-
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
@@ -108,7 +117,6 @@ var app = builder.Build();
 // ------------------------------------
 // HTTP PIPELINE
 // ------------------------------------
-
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -116,6 +124,10 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// ✅ CORS - Must be before Authentication & Authorization
+app.UseCors("AllowAll");
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
